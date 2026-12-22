@@ -1,0 +1,47 @@
+
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Secrets and credentials
+*.pem
+*.key
+secrets/
+credentials/
+
+# Local data and generated reports
+uploads/
+reports/
+scan-results/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Generated assessment reports
+server/CyberShield-Security-Report.pdf
