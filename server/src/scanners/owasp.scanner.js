@@ -48,6 +48,7 @@ const OWASP_CATEGORIES = [
       /referrer policy/i,
       /server information disclosure/i,
       /x-powered-by/i,
+      /technology information disclosure/i,
       /potentially exposed/i,
       /cors/i,
       /cookie/i,
@@ -97,13 +98,9 @@ const OWASP_CATEGORIES = [
 function matchesCategory(finding, patterns) {
   if (!patterns.length) return false;
 
-  const text = [
-    finding.title,
-    finding.description,
-    finding.evidence,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  // Match on the title only: descriptions can mention unrelated words
+  // (for example "DNS-over-HTTPS").
+  const text = finding.title || "";
 
   return patterns.some((pattern) => pattern.test(text));
 }

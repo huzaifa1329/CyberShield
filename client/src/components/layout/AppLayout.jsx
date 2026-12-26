@@ -10,13 +10,15 @@ import {
   FileText,
   Users,
   ClipboardList,
+  Network,
 } from "lucide-react";
 import { useState } from "react";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 
 const userNavigation = [
   { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
   { label: "New Scan", path: "/scanner", icon: ScanSearch },
+  { label: "Digital Footprint", path: "/osint", icon: Network },
   { label: "Scan History", path: "/history", icon: History },
 ];
 

@@ -13,6 +13,7 @@ import scannerRoutes from "./routes/scanner.routes.js";
 import dashboardRoutes from "./routes/dashboard.routes.js";
 import reportRoutes from "./routes/report.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
+import osintRoutes from "./routes/osint.routes.js";
 
 import {
   notFoundHandler,
@@ -59,6 +60,7 @@ app.get("/", (req, res) => {
 // API routes
 app.use("/api/v1/health", healthRoutes);
 app.use("/api/v1/scans", scannerRoutes);
+app.use("/api/v1/osint", osintRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/dashboard", dashboardRoutes);
 app.use("/api/v1/reports", reportRoutes);

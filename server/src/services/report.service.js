@@ -178,14 +178,21 @@ function addDnsSection(doc, dns) {
 
   addField(doc, "Domain", dns.domain || dns.target);
   addField(doc, "Assessment Status", dns.status);
-  addField(doc, "DNSSEC", dns.dnssec?.status || dns.dnssec?.enabled || dns.dnssec);
-  addField(doc, "MX Records", dns.mxRecords || dns.mx);
-  addField(doc, "SPF Record", dns.spf?.record || dns.spf?.value || dns.spf);
+  const list = (items, format) =>
+    items?.length ? items.map(format).join("; ") : "None found";
+
+  addField(doc, "DNSSEC", dns.dnssec?.status);
+  addField(doc, "MX Records", list(dns.mx?.records, (r) => `${r.priority} ${r.exchange}`));
   addField(doc, "SPF Status", dns.spf?.status);
-  addField(doc, "DMARC Record", dns.dmarc?.record || dns.dmarc?.value || dns.dmarc);
+  addField(doc, "SPF Record", list(dns.spf?.records, String));
   addField(doc, "DMARC Status", dns.dmarc?.status);
-  addField(doc, "DKIM", dns.dkim?.status || dns.dkim);
-  addField(doc, "CAA Records", dns.caaRecords || dns.caa);
+  addField(doc, "DMARC Record", list(dns.dmarc?.records, String));
+  addField(doc, "DKIM", dns.dkim?.status);
+  addField(doc, "CAA Records", list(dns.caa?.records, (r) =>
+    ["issue", "issuewild", "iodef"]
+      .filter((key) => r[key])
+      .map((key) => `${key} ${r[key]}`)
+      .join(", ")));
   addField(doc, "DNS Assessment Notes", dns.note || dns.errorMessage);
 
   const dnsFindings = Array.isArray(dns.findings) ? dns.findings : [];

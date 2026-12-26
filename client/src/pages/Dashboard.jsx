@@ -66,7 +66,13 @@ export default function Dashboard() {
   }
 
   useEffect(() => {
-    loadDashboard();
+    api
+      .get("/dashboard")
+      .then((response) => setData(response.data.data))
+      .catch((err) =>
+        setError(err.response?.data?.message || "Unable to load dashboard.")
+      )
+      .finally(() => setLoading(false));
   }, []);
 
   if (loading && !data) {

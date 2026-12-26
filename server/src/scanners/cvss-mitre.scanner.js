@@ -3,7 +3,7 @@ const MITRE_MAPPINGS = [
   {
     pattern: /server information disclosure/i,
     tactic: "Reconnaissance",
-    techniqueId: "T1592.004",
+    techniqueId: "T1592.002",
     techniqueName: "Gather Victim Host Information: Software",
     confidence: "LOW",
     rationale:

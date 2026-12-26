@@ -121,13 +121,13 @@ function parseVector(vector) {
   }
 
   if (
-    !METRICS.AV[values.AV] ||
-    !METRICS.AC[values.AC] ||
-    !METRICS.PR[values.S]?.[values.PR] ||
-    !METRICS.UI[values.UI] ||
-    !METRICS.C[values.C] ||
-    !METRICS.I[values.I] ||
-    !METRICS.A[values.A]
+    !Object.hasOwn(METRICS.AV, values.AV) ||
+    !Object.hasOwn(METRICS.AC, values.AC) ||
+    !Object.hasOwn(METRICS.PR[values.S], values.PR) ||
+    !Object.hasOwn(METRICS.UI, values.UI) ||
+    !Object.hasOwn(METRICS.C, values.C) ||
+    !Object.hasOwn(METRICS.I, values.I) ||
+    !Object.hasOwn(METRICS.A, values.A)
   ) {
     return null;
   }

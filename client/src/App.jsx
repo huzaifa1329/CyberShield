@@ -1,7 +1,8 @@
 
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import { AuthProvider, useAuth } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
+import { useAuth } from "./context/useAuth";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import AppLayout from "./components/layout/AppLayout";
 
@@ -14,6 +15,7 @@ import Dashboard from "./pages/Dashboard";
 import Scanner from "./pages/Scanner";
 import History from "./pages/History";
 import ScanDetails from "./pages/ScanDetails";
+import OsintDiscovery from "./pages/OsintDiscovery";
 
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminUsers from "./pages/AdminUsers";
@@ -52,6 +54,7 @@ function ApplicationRoutes() {
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/scanner" element={<Scanner />} />
+          <Route path="/osint" element={<OsintDiscovery />} />
           <Route path="/history" element={<History />} />
           <Route path="/history/:scanId" element={<ScanDetails />} />
         </Route>

@@ -4,44 +4,59 @@ node_modules/
 client/node_modules/
 server/node_modules/
 
-# Environment variables
+# Environment files and secrets
 .env
 .env.*
 !.env.example
+!.env.*.example
 
-# Build files
+# Build outputs
 dist/
 build/
+client/dist/
+server/dist/
 
 # Logs
 *.log
 npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
 
-# Testing
+# Testing and coverage
 coverage/
+.nyc_output/
 
-# IDE
+# IDE and editor
 .vscode/
 .idea/
+*.swp
+*.swo
 
 # Operating system
 .DS_Store
 Thumbs.db
+Desktop.ini
 
-# Secrets and credentials
+# Credentials, certificates and private keys
 *.pem
 *.key
+*.p12
+*.pfx
 secrets/
 credentials/
 
-# Local data and generated reports
+# Local uploads and generated scan data
 uploads/
 reports/
 scan-results/
 
-# Temporary files
+# Generated project reports
+server/CyberShield-Security-Report.pdf
+
+# Temporary and backup files
 *.tmp
 *.bak
+*.old
 
-# Generated assessment reports
-server/CyberShield-Security-Report.pdf
+# Vercel local configuration
+.vercel/
