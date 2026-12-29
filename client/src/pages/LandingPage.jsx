@@ -66,6 +66,10 @@ export default function LandingPage() {
       </header>
 
       <section className="cs-hero">
+        <video className="cs-hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+          <source src="/videos/cybershield-auth-bg.mp4" type="video/mp4" />
+        </video>
+        <div className="cs-hero-video-overlay" aria-hidden="true" />
         <div className="cs-hero-copy">
           <div className="cs-eyebrow"><span className="cs-live-dot" /> WEB SECURITY & RISK ASSESSMENT</div>
           <h1>See your security risks.<br /><span>Strengthen your defense.</span></h1>
@@ -152,7 +156,7 @@ export default function LandingPage() {
       <footer className="cs-footer">
         <Link to="/" className="cs-brand"><span className="cs-brand-icon"><ShieldCheck size={19} /></span><span>Cyber<span>Shield</span></span></Link>
         <p>Web-Based Vulnerability Detection &amp; Cybersecurity Risk Assessment System</p>
-        <span>© {new Date().getFullYear()} CyberShield · Use only on authorized targets.</span>
+        <span>Developed by Muhammad Huzaifa Khan· © {new Date().getFullYear()} CyberShield. All rights reserved.</span>
       </footer>
     </main>
   );

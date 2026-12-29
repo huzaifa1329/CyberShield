@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   LockKeyhole,
@@ -14,7 +14,8 @@ import { useAuth } from "../context/useAuth";
 import AuthLayout from "../components/auth/AuthLayout";
 
 export default function Login() {
-  const { login, user, loading: authLoading } = useAuth();
+  const { login, logout, user, loading: authLoading } = useAuth();
+  const [switchingAccount, setSwitchingAccount] = useState(false);
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -26,14 +27,29 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  useEffect(() => {
-    if (!authLoading && user) {
-      navigate(
-        user.role === "admin" ? "/admin" : "/dashboard",
-        { replace: true }
-      );
+  function openWorkspace() {
+    navigate(
+      user?.role === "admin" ? "/admin" : "/dashboard",
+      { replace: true }
+    );
+  }
+
+  async function handleSwitchAccount() {
+    setError("");
+    setSwitchingAccount(true);
+
+    try {
+      await logout();
+      setForm({
+        email: "",
+        password: "",
+      });
+    } catch {
+      setError("Could not sign out cleanly. Please try again.");
+    } finally {
+      setSwitchingAccount(false);
     }
-  }, [authLoading, user, navigate]);
+  }
 
   function updateField(event) {
     const { name, value } = event.target;
@@ -52,19 +68,19 @@ export default function Login() {
 
     try {
       const result = await login(form);
-
       const authenticatedUser = result.user;
 
-      if (authenticatedUser.role === "admin") {
-        navigate("/admin", { replace: true });
-      } else {
-        navigate("/dashboard", { replace: true });
-      }
+      navigate(
+        authenticatedUser.role === "admin"
+          ? "/admin"
+          : "/dashboard",
+        { replace: true }
+      );
     } catch (err) {
       setError(
         err.response?.data?.message ||
-        err.message ||
-        "Login failed. Please check your credentials and try again."
+          err.message ||
+          "Login failed. Please check your credentials and try again."
       );
     } finally {
       setLoading(false);
@@ -95,133 +111,185 @@ export default function Login() {
         Sign in to access your CyberShield workspace.
       </p>
 
-      <div className="mb-6 grid grid-cols-2 gap-3">
-        <div className="rounded-xl border border-[#2a323e] bg-[#171c24] p-3">
-          <UserRound size={20} className="mb-2 text-blue-400" />
+      {user && (
+        <div className="mb-6 rounded-xl border border-[#2a323e] bg-[#171c24] p-4">
           <p className="text-sm font-semibold text-white">
-            User Access
+            You are already signed in
           </p>
+
           <p className="mt-1 text-xs text-gray-400">
-            Security scans and reports
+            Your current account is active. Open your workspace
+            or sign out to use another account.
           </p>
-        </div>
 
-        <div className="rounded-xl border border-[#2a323e] bg-[#171c24] p-3">
-          <ShieldCheck size={20} className="mb-2 text-[#f25c2a]" />
-          <p className="text-sm font-semibold text-white">
-            Admin Access
-          </p>
-          <p className="mt-1 text-xs text-gray-400">
-            Platform administration
-          </p>
-        </div>
-      </div>
-
-      <p className="mb-5 text-xs text-gray-500">
-        Both roles use the same login form. Your account role
-        determines which workspace opens after sign-in.
-      </p>
-
-      <form onSubmit={handleSubmit}>
-        {error && (
-          <div className="auth-error" role="alert">
-            {error}
-          </div>
-        )}
-
-        <div className="auth-form-group">
-          <label
-            className="auth-form-label"
-            htmlFor="login-email"
-          >
-            Email address
-          </label>
-
-          <input
-            id="login-email"
-            className="field"
-            type="email"
-            name="email"
-            autoComplete="email"
-            required
-            value={form.email}
-            onChange={updateField}
-            placeholder="name@example.com"
-          />
-        </div>
-
-        <div className="auth-form-group">
-          <div className="auth-password-label-row">
-            <label
-              className="auth-form-label"
-              htmlFor="login-password"
+          <div className="mt-4 flex flex-col gap-3">
+            <button
+              type="button"
+              onClick={openWorkspace}
+              className="auth-submit"
             >
-              Password
-            </label>
-
-            <Link
-              to="/forgot-password"
-              className="auth-forgot-link"
-            >
-              Forgot password?
-            </Link>
-          </div>
-
-          <div className="auth-input-wrap">
-            <input
-              id="login-password"
-              className="field auth-password-input"
-              type={showPassword ? "text" : "password"}
-              name="password"
-              autoComplete="current-password"
-              required
-              value={form.password}
-              onChange={updateField}
-              placeholder="Enter your password"
-            />
+              Open Workspace
+            </button>
 
             <button
               type="button"
-              className="auth-password-toggle"
-              onClick={() =>
-                setShowPassword((value) => !value)
-              }
-              aria-label={
-                showPassword ? "Hide password" : "Show password"
-              }
+              onClick={handleSwitchAccount}
+              disabled={switchingAccount}
+              className="w-full rounded-xl border border-[#2a323e] bg-[#101318] px-4 py-3 text-sm font-semibold text-gray-300 transition hover:border-[#f25c2a] hover:text-white disabled:opacity-50"
             >
-              {showPassword ? (
-                <EyeOff size={18} />
+              {switchingAccount ? (
+                <>
+                  <LoaderCircle
+                    size={18}
+                    className="mr-2 inline animate-spin"
+                  />
+                  Signing out...
+                </>
               ) : (
-                <Eye size={18} />
+                "Sign Out & Switch Account"
               )}
             </button>
           </div>
         </div>
+      )}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="auth-submit"
-        >
-          {loading ? (
-            <>
-              <LoaderCircle
-                size={18}
-                className="animate-spin"
+      {!user && (
+        <>
+          <div className="mb-6 grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-[#2a323e] bg-[#171c24] p-3">
+              <UserRound size={20} className="mb-2 text-blue-400" />
+
+              <p className="text-sm font-semibold text-white">
+                User Access
+              </p>
+
+              <p className="mt-1 text-xs text-gray-400">
+                Security scans and reports
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#2a323e] bg-[#171c24] p-3">
+              <ShieldCheck size={20} className="mb-2 text-[#f25c2a]" />
+
+              <p className="text-sm font-semibold text-white">
+                Admin Access
+              </p>
+
+              <p className="mt-1 text-xs text-gray-400">
+                Platform administration
+              </p>
+            </div>
+          </div>
+
+          <p className="mb-5 text-xs text-gray-500">
+            Both roles use the same login form. Your account role
+            determines which workspace opens after sign-in.
+          </p>
+
+          <form onSubmit={handleSubmit}>
+            {error && (
+              <div className="auth-error" role="alert">
+                {error}
+              </div>
+            )}
+
+            <div className="auth-form-group">
+              <label
+                className="auth-form-label"
+                htmlFor="login-email"
+              >
+                Email address
+              </label>
+
+              <input
+                id="login-email"
+                className="field"
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                value={form.email}
+                onChange={updateField}
+                placeholder="name@example.com"
               />
-              Signing in...
-            </>
-          ) : (
-            "Sign In"
-          )}
-        </button>
+            </div>
 
-        <p className="auth-switch">
-          Don't have an account?{" "}
-          <Link to="/register">Create account</Link>
-        </p>
-      </form>
+            <div className="auth-form-group">
+              <div className="auth-password-label-row">
+                <label
+                  className="auth-form-label"
+                  htmlFor="login-password"
+                >
+                  Password
+                </label>
+
+                <Link
+                  to="/forgot-password"
+                  className="auth-forgot-link"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+
+              <div className="auth-input-wrap">
+                <input
+                  id="login-password"
+                  className="field auth-password-input"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  autoComplete="current-password"
+                  required
+                  value={form.password}
+                  onChange={updateField}
+                  placeholder="Enter your password"
+                />
+
+                <button
+                  type="button"
+                  className="auth-password-toggle"
+                  onClick={() =>
+                    setShowPassword((value) => !value)
+                  }
+                  aria-label={
+                    showPassword
+                      ? "Hide password"
+                      : "Show password"
+                  }
+                >
+                  {showPassword ? (
+                    <EyeOff size={18} />
+                  ) : (
+                    <Eye size={18} />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="auth-submit"
+            >
+              {loading ? (
+                <>
+                  <LoaderCircle
+                    size={18}
+                    className="animate-spin"
+                  />
+                  Signing in...
+                </>
+              ) : (
+                "Sign In"
+              )}
+            </button>
+
+            <p className="auth-switch">
+              Don't have an account?{" "}
+              <Link to="/register">Create account</Link>
+            </p>
+          </form>
+        </>
+      )}
     </AuthLayout>
   );
 }
