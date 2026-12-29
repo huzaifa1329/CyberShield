@@ -349,12 +349,11 @@ Users must obtain appropriate permission before scanning websites, domains, or n
 
 ---
 
-## Academic Project Team
+## Academic Project
 
 **CyberShield — Web-Based Vulnerability Detection and Cybersecurity Risk Assessment System**
 
-- Muhammad Huzaifa Khan
-- Mubeen Khalid
+**Developed by:** Raja Azan Asif
 
 **Project Type:** University Semester Project
 
