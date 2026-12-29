@@ -4,6 +4,8 @@ import {
   useEffect,
   useState,
 } from "react";
+
+import axios from "axios";
 import api from "../api/client";
 import { AuthContext } from "./authContextObject";
 
@@ -21,41 +23,58 @@ export function AuthProvider({ children }) {
       setUser(authenticatedUser);
 
       return authenticatedUser;
-    } catch {
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        setUser(null);
+        return null;
+      }
+
       setUser(null);
+      console.error("Unable to refresh authenticated user:", error);
+
       return null;
     }
   }, []);
 
   useEffect(() => {
-  let cancelled = false;
+    let cancelled = false;
 
-  async function checkAuth() {
-    try {
-      const response = await api.get("/auth/me");
-      const authenticatedUser =
-        response.data.data.user ?? response.data.data;
+    async function checkAuth() {
+      try {
+        const response = await api.get("/auth/me");
 
-      if (!cancelled) {
-        setUser(authenticatedUser);
-      }
-    } catch {
-      if (!cancelled) {
-        setUser(null);
-      }
-    } finally {
-      if (!cancelled) {
-        setLoading(false);
+        const authenticatedUser =
+          response.data.data.user ?? response.data.data;
+
+        if (!cancelled) {
+          setUser(authenticatedUser);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setUser(null);
+
+          if (
+            !(
+              axios.isAxiosError(error) &&
+              error.response?.status === 401
+            )
+          ) {
+            console.error("Initial authentication check failed:", error);
+          }
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     }
-  }
 
-  checkAuth();
+    checkAuth();
 
-  return () => {
-    cancelled = true;
-  };
-}, []);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function login(credentials) {
     const response = await api.post("/auth/login", credentials);
