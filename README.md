@@ -1,68 +1,87 @@
-
 # CyberShield
 
 ### Web-Based Vulnerability Detection and Cybersecurity Risk Assessment System
 
-CyberShield is a web-based cybersecurity assessment platform designed to help users evaluate the security posture of websites and review potential vulnerabilities through a centralized dashboard.
+CyberShield is a web-based cybersecurity assessment platform developed to help users evaluate website security, identify potential vulnerabilities, assess security risks, and explore publicly available digital-footprint information through a centralized dashboard.
 
-The platform combines website security scanning, vulnerability classification, risk assessment, scan history, PDF reporting, and public digital-footprint discovery in a single web application.
+The platform integrates website security scanning, vulnerability classification, CVSS-based risk assessment, MITRE ATT&CK contextual mapping, OSINT discovery, scan history, PDF reporting, and administrative security monitoring.
 
-> **Academic Project:** University Semester Project
+**Academic Project:** University Semester Project
 
-## Features
+---
 
-### User Authentication and Access Control
-- User registration and login
-- Secure password hashing using Argon2
-- Server-side session-based authentication
-- Protected user and administrator routes
-- Role-based access control
-- Password reset functionality through email
+## Live Application
 
-### Website Security Assessment
-- TLS/SSL configuration checks
-- DNS information and security-related checks
-- Limited TCP port scanning using Nmap
-- OWASP-related vulnerability and security finding checks
-- Vulnerability severity classification
-- CVSS-based risk assessment
-- MITRE ATT&CK contextual mapping for supported findings
+| Component | URL |
+|---|---|
+| Frontend Application | https://cyber-shield-one-beta.vercel.app |
+| Backend API | https://cyber-shield-e9hu.vercel.app |
+| API Health Check | https://cyber-shield-e9hu.vercel.app/api/v1/health |
+| GitHub Repository | https://github.com/huzaifa1329/CyberShield |
 
-### Scan Management
-- User dashboard
-- Scan history and stored results
-- Detailed scan findings
-- Risk assessment overview
-- PDF security assessment report generation
+---
 
-### OSINT and Digital Footprint Discovery
-- Public DNS and domain-related information discovery
-- Certificate transparency-based subdomain discovery
-- RDAP domain registration information
-- Publicly discoverable website links and social profile candidates
-- Digital footprint report generation and storage
+## Key Features
+
+### 1. User Authentication and Access Control
+- User registration and login.
+- Secure password hashing using Argon2.
+- Server-side session-based authentication.
+- HTTP-only session cookies.
+- Protected user and administrator routes.
+- Role-based access control.
+- Password reset through email.
+
+### 2. Website Security Assessment
+- TLS/SSL configuration checks.
+- DNS information and security-related checks.
+- Limited TCP port scanning using Nmap.
+- OWASP-related vulnerability and security checks.
+- Vulnerability severity classification.
+- CVSS 3.1-based risk assessment.
+- MITRE ATT&CK contextual mapping for supported findings.
+
+### 3. Scan Management and Reporting
+- User dashboard.
+- Website scan history.
+- Detailed scan findings.
+- Risk assessment overview.
+- Stored scan results.
+- PDF security assessment report generation.
+
+### 4. OSINT and Digital Footprint Discovery
+- Public DNS and domain information discovery.
+- Certificate Transparency-based subdomain discovery.
+- RDAP domain registration information.
+- Publicly discoverable website links.
+- Social profile candidates.
+- Digital footprint report generation and storage.
 
 OSINT results depend on publicly available information and source accessibility. Discovery is not exhaustive and does not guarantee identification of every asset, account, or subdomain associated with a target.
 
-### Administrator Dashboard
-- Platform overview
-- User management
-- User account enable/disable controls
-- Security event review
-- Suspicious activity monitoring
-- Administrative audit logging
+### 5. Administrator Dashboard
+- Platform overview.
+- User management.
+- User account enable/disable controls.
+- Security event review.
+- Suspicious activity monitoring.
+- Administrative audit logging.
+
+---
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| React | Frontend user interface |
+| React 19 | Frontend user interface |
 | Vite | Frontend development and build tooling |
 | Tailwind CSS | UI styling |
 | React Router | Frontend routing |
 | Axios | API communication |
+| Framer Motion | UI animations |
+| Recharts | Dashboard charts |
 | Node.js | Backend runtime |
-| Express | REST API and middleware |
+| Express 5 | REST API and middleware |
 | MongoDB Atlas | Cloud database |
 | Mongoose | Database models and data access |
 | Zod | Environment and input validation |
@@ -73,33 +92,42 @@ OSINT results depend on publicly available information and source accessibility.
 | PDFKit | PDF report generation |
 | Nodemailer | Password reset email delivery |
 
+---
+
 ## System Architecture
 
 CyberShield follows a client-server architecture.
 
-1. The React frontend provides registration, login, dashboards, scan forms, scan details, OSINT discovery, and administrative views.
+1. The React frontend provides authentication, dashboards, website scanning, OSINT discovery, scan history, and administrative views.
 2. The frontend communicates with the Express backend through REST API endpoints.
 3. Backend middleware handles authentication, authorization, request validation, rate limiting, and security controls.
-4. Scanner modules perform supported website and network checks.
-5. Scan and OSINT results are stored in MongoDB through Mongoose models.
-6. The backend returns assessment results to the frontend and generates PDF reports when requested.
+4. Dedicated scanner modules perform supported website, DNS, TLS, and network checks.
+5. CVSS assessment and MITRE ATT&CK contextual mapping enrich supported security findings.
+6. MongoDB stores user accounts, sessions, scan results, OSINT results, and administrative records.
+7. The backend returns assessment results to the frontend and generates PDF reports when requested.
 
-## Security Considerations
+---
 
-- Passwords are hashed using Argon2.
-- Authentication uses server-side sessions and secure cookie configuration.
-- Protected endpoints enforce authentication and role-based access.
-- Request validation is performed using Zod where implemented.
-- Rate limiting helps reduce excessive requests.
-- Target validation and SSRF-related protections restrict unsafe scanning targets.
-- Security events and administrative actions can be recorded for review.
+## API Overview
 
-CyberShield is an academic security assessment tool and should only be used against systems the operator owns or has explicit permission to assess.
+The backend exposes REST API route groups under `/api/v1`.
+
+| Route Group | Purpose |
+|---|---|
+| `/api/v1/health` | API health check |
+| `/api/v1/auth` | Authentication and account management |
+| `/api/v1/scans` | Website security scanning |
+| `/api/v1/osint` | OSINT and digital-footprint discovery |
+| `/api/v1/reports` | Security report generation |
+| `/api/v1/admin` | Administrative operations |
+
+---
 
 ## Project Structure
 
 ```text
 CyberShield/
+│
 ├── client/
 │   ├── src/
 │   │   ├── api/
@@ -127,12 +155,16 @@ CyberShield/
 └── README.md
 ```
 
-## Local Setup
+---
+
+## Local Installation and Setup
 
 ### Prerequisites
-- Node.js and npm
-- MongoDB Atlas account or compatible MongoDB instance
-- Nmap installed and available on the system PATH, or configured through `NMAP_PATH`
+
+- Node.js and npm.
+- MongoDB Atlas account or compatible MongoDB instance.
+- Nmap installed and accessible through the system PATH, or configured using `NMAP_PATH`.
+- Git.
 
 ### 1. Clone the repository
 
@@ -150,20 +182,58 @@ npm install
 
 ### 3. Install backend dependencies
 
+Open another terminal from the project root:
+
 ```bash
-cd ../server
+cd server
 npm install
 ```
 
-### 4. Configure environment variables
+### 4. Configure backend environment variables
 
 Create a `.env` file inside the `server` directory using `server/.env.example` as a template.
 
-Configure the MongoDB connection string, session secret, frontend origin, and optional SMTP credentials.
+```env
+NODE_ENV=development
+PORT=5000
 
-Create `client/.env` using `client/.env.example` as a template if a custom API URL is required.
+CLIENT_URL=http://localhost:5173
 
-### 5. Run the backend
+MONGODB_URI=mongodb+srv://USERNAME:PASSWORD@YOUR_CLUSTER.mongodb.net/test
+
+SESSION_SECRET=replace_this_with_a_random_secret_at_least_32_characters
+
+NMAP_PATH=nmap
+
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURE=true
+
+SMTP_USER=your_email@gmail.com
+SMTP_PASS=your_gmail_app_password
+
+SMTP_FROM_NAME=CyberShield Security
+```
+
+Replace the placeholder values with your own configuration.
+
+- `MONGODB_URI`: MongoDB connection string.
+- `SESSION_SECRET`: A strong random secret of at least 32 characters.
+- `CLIENT_URL`: Frontend origin allowed to communicate with the backend.
+- `NMAP_PATH`: Nmap executable path.
+- SMTP variables: Email configuration for password reset functionality.
+
+SMTP credentials are required when using email-based password reset functionality.
+
+### 5. Configure frontend environment variables
+
+Create `client/.env` using `client/.env.example`.
+
+```env
+VITE_API_URL=http://localhost:5000/api/v1
+```
+
+### 6. Start the backend
 
 From the `server` directory:
 
@@ -171,7 +241,7 @@ From the `server` directory:
 npm run dev
 ```
 
-The API uses port 5000 by default.
+The backend runs on port `5000` by default.
 
 Health endpoint:
 
@@ -179,7 +249,7 @@ Health endpoint:
 http://localhost:5000/api/v1/health
 ```
 
-### 6. Run the frontend
+### 7. Start the frontend
 
 From the `client` directory:
 
@@ -187,34 +257,104 @@ From the `client` directory:
 npm run dev
 ```
 
-Vite will display the local frontend URL in the terminal.
+Vite will display the local frontend URL in the terminal, normally:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## Production Deployment
+
+CyberShield is deployed using separate Vercel projects for the frontend and backend.
+
+### Frontend Configuration
+
+Set the following Vercel environment variable:
+
+```env
+VITE_API_URL=https://cyber-shield-e9hu.vercel.app/api/v1
+```
+
+### Backend Configuration
+
+Configure the backend environment variables in Vercel, including:
+
+```env
+NODE_ENV=production
+CLIENT_URL=https://cyber-shield-one-beta.vercel.app
+MONGODB_URI=your_mongodb_connection_string
+SESSION_SECRET=your_secure_random_secret
+```
+
+Configure SMTP and other required variables according to the backend environment configuration.
+
+**Deployment Note:** Serverless hosting environments may restrict executable binaries, outbound network connections, request duration, and network scanning capabilities. Nmap-dependent functionality should be verified in the actual deployment environment.
+
+---
 
 ## Production Build
 
-From the `client` directory:
+To generate the frontend production build, run:
 
 ```bash
+cd client
 npm run build
 ```
 
-This generates the production frontend build in the `client/dist` directory.
+The production build is generated in:
+
+```text
+client/dist
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+---
+
+## Security Considerations
+
+- Passwords are hashed using Argon2.
+- Authentication uses server-side sessions and HTTP-only cookies.
+- Protected endpoints enforce authentication and role-based access.
+- Request validation is performed using Zod where implemented.
+- Rate limiting helps reduce excessive requests.
+- Helmet provides HTTP security headers.
+- Target validation and SSRF-related protections restrict unsafe scanning targets.
+- Security events and administrative actions can be recorded for review.
+
+---
 
 ## Limitations
 
-- Results depend on target accessibility, scanner coverage, and public information sources.
+- Assessment results depend on target accessibility and scanner coverage.
 - Nmap functionality requires a compatible runtime and executable.
-- OSINT discovery is based on available public sources and is not exhaustive.
-- Findings are intended to support security review and do not constitute a guarantee that a target is secure or insecure.
+- OSINT discovery depends on publicly available information sources.
+- CVSS and MITRE ATT&CK enrichment is limited to supported findings.
+- Findings do not guarantee that a target is secure or insecure.
 - Deployment environments may restrict network scanning, executable binaries, request duration, or outbound connections.
+
+---
 
 ## Responsible Use
 
 CyberShield is intended for educational, defensive, and authorized security assessment purposes.
 
-Users must obtain appropriate permission before scanning websites, domains, or networks. The project should not be used to perform unauthorized testing or disrupt systems.
+Users must obtain appropriate permission before scanning websites, domains, or networks. The project must not be used for unauthorized testing, disruption, or malicious activities.
 
-## Academic Project
+---
+
+## Academic Project Team
 
 **CyberShield — Web-Based Vulnerability Detection and Cybersecurity Risk Assessment System**
 
-University Semester Project
+- Muhammad Huzaifa Khan
+- Mubeen Khalid
+
+**Project Type:** University Semester Project
+
