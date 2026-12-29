@@ -16,7 +16,7 @@ const SESSION_DURATION = 7 * 24 * 60 * 60 * 1000;
 const cookieOptions = {
   httpOnly: true,
   secure: env.NODE_ENV === "production",
-  sameSite: "strict",
+  sameSite: env.NODE_ENV === "production" ? "none" : "strict",
   path: "/",
   maxAge: SESSION_DURATION,
 };
@@ -25,7 +25,7 @@ const clearSessionCookie = (res) => {
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
     secure: env.NODE_ENV === "production",
-    sameSite: "strict",
+    sameSite: env.NODE_ENV === "production" ? "none" : "strict",
     path: "/",
   });
 };
