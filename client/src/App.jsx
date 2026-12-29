@@ -6,6 +6,7 @@ import { useAuth } from "./context/useAuth";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import AppLayout from "./components/layout/AppLayout";
 
+import LandingPage from "./pages/LandingPage";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -70,7 +71,7 @@ function ApplicationRoutes() {
         </Route>
       </Route>
 
-      <Route path="/" element={<HomeRedirect />} />
+      <Route path="/" element={<LandingPage />} />
       <Route path="*" element={<HomeRedirect />} />
     </Routes>
   );
