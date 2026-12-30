@@ -1,0 +1,46 @@
+
+name: Build Linux Nmap
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-nmap:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libssl-dev libpcap-dev libpcre2-dev zlib1g-dev wget bzip2
+
+      - name: Download Nmap source
+        run: |
+          wget https://nmap.org/dist/nmap-7.993.tar.bz2
+          tar -xjf nmap-7.993.tar.bz2
+
+      - name: Build Nmap
+        run: |
+          cd nmap-7.993
+          ./configure --without-zenmap --without-ndiff
+          make -j2
+          mkdir -p ../nmap-bundle/bin
+          cp nmap ../nmap-bundle/bin/
+          cp COPYING ../nmap-bundle/
+
+      - name: Verify Linux executable
+        run: |
+          file nmap-bundle/bin/nmap
+          ldd nmap-bundle/bin/nmap
+          nmap-bundle/bin/nmap --version
+
+      - name: Package Nmap
+        run: |
+          tar -czf nmap-linux-x64.tar.gz nmap-bundle
+
+      - name: Upload Nmap artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nmap-linux-x64
+          path: nmap-linux-x64.tar.gz
+          retention-days: 7
